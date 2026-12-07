@@ -1,13 +1,14 @@
 import $ from 'jquery';
 import * as bootstrap from 'bootstrap';
-import '@fortawesome/fontawesome-free/css/all.min.css';
-import '../scss/styles.scss';
 
 $(() => {
   // ----- Toast по кнопке «Загрузить» -----
-  const toastEl = document.getElementById('liveToast');
-  const toast = bootstrap.Toast.getOrCreateInstance(toastEl);
-  $('.load-btn').on('click', () => toast.show());
+ const toastEl = document.getElementById('liveToast');
+
+if (toastEl) {
+    const toast = bootstrap.Toast.getOrCreateInstance(toastEl);
+    $('.load-btn').on('click', () => toast.show());
+}
 
   // ----- Подсказки (popover) -----
   function initPopovers(root, container) {

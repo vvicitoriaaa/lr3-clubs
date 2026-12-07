@@ -23,4 +23,7 @@ Homestead.json
 Homestead.yaml
 Thumbs.db
 
-/public/dist
+/public/js
+/public/css
+/public/fonts
+/public/mix-manifest.json
