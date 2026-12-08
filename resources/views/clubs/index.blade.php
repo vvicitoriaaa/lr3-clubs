@@ -24,7 +24,7 @@
                         <p class="card-text">
                             Страна: {{ $club->country }}<br>
                             Год основания: {{ $club->founded_at->format('Y') }}<br>
-                            {{ $club->leader }}
+                            Президент: {{ $club->leader }}
                         </p>
                         <div class="d-flex flex-wrap gap-2 mt-auto">
                             <button type="button" class="btn btn-primary details-btn"

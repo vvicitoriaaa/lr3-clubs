@@ -9,6 +9,7 @@ if (toastEl) {
     const toast = bootstrap.Toast.getOrCreateInstance(toastEl, { autohide: true, delay: 2000 });
     $('.load-btn').on('click', () => toast.show());
 }
+  setTimeout(() => $('.alert-success').fadeOut(500), 3000);
 
   // ----- Подсказки (popover) -----
   function initPopovers(root, container) {
@@ -50,7 +51,7 @@ if (toastEl) {
     buttons.forEach((b, i) => b.addEventListener('click', () => openClub(i)));
     modalEl.addEventListener('hide.bs.modal', removePopovers);
 
-    // стрелки ← → переключают клуб в открытом окне
+    // стрелки переключают клуб в открытом окне
     document.addEventListener('keydown', (e) => {
       if (!modalEl.classList.contains('show')) return;
       if (e.key === 'ArrowRight' && current < buttons.length - 1) openClub(current + 1);

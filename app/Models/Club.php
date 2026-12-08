@@ -30,7 +30,7 @@ class Club extends Model
         );
     }
 
-    // Мутатор даты: из базы получаем объект даты (Carbon),
+    // Мутатор даты: из базы получаем объект даты,
     // а в базу записываем строку вида 2026-11-05
     protected function foundedAt(): Attribute
     {

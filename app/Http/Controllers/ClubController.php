@@ -11,7 +11,7 @@ use Intervention\Image\Laravel\Facades\Image;
 
 class ClubController extends Controller
 {
-    // Список всех клубов
+    //список клубов
     public function index()
     {
         $clubs = Club::orderBy('id')->get();
@@ -19,13 +19,13 @@ class ClubController extends Controller
         return view('clubs.index', compact('clubs'));
     }
 
-    // Страница с пустой формой
+    //страница с пустой формой
     public function create()
     {
         return view('clubs.create');
     }
 
-    // Сохранение нового клуба
+    //сохранение нового клуба
     public function store(Request $request)
     {
         $data = $this->validateClub($request, true);
@@ -36,23 +36,22 @@ class ClubController extends Controller
         return redirect()->route('clubs.index')->with('success', 'Клуб добавлен');
     }
 
-    // Подробная информация. Для модального окна (ajax) отдаём только кусочек страницы
+    //подробная информация
     public function show(Request $request, Club $club)
     {
         if ($request->ajax()) {
             return view('clubs._details', compact('club'));
         }
-
         return view('clubs.show', compact('club'));
     }
 
-    // Страница с формой редактирования
+    //страница с формой редактирования
     public function edit(Club $club)
     {
         return view('clubs.edit', compact('club'));
     }
 
-    // Сохранение изменений
+    //сохранение изменений
     public function update(Request $request, Club $club)
     {
         $data = $this->validateClub($request, false);
@@ -73,7 +72,7 @@ class ClubController extends Controller
         return redirect()->route('clubs.index')->with('success', 'Изменения сохранены');
     }
 
-    // Удаление (мягкое: запись остаётся в базе, но не показывается)
+    //удаление (мягкое: запись остаётся в базе, но не показывается)
     public function destroy(Club $club)
     {
         $club->delete();
@@ -117,7 +116,6 @@ class ClubController extends Controller
         return $request->validate($rules, $messages, $attributes);
     }
 
-    // Уменьшаем картинку (не больше 400x400) и сохраняем в storage/app/public/clubs
     private function saveImage($file): string
     {
         $image = Image::decode($file)->scaleDown(width: 400, height: 400);

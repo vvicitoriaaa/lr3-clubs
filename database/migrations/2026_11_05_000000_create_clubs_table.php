@@ -19,7 +19,7 @@ return new class extends Migration
             $table->text('trophies')->nullable();
             $table->string('image')->nullable();
             $table->timestamps();
-            $table->softDeletes(); // колонка deleted_at для "мягкого" удаления
+            $table->softDeletes(); // колонка deleted_at для мягкого удаления
         });
     }
 
