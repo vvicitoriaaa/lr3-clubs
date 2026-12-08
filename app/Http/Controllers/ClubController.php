@@ -6,6 +6,7 @@ use App\Models\Club;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use Intervention\Image\Format;
 use Intervention\Image\Laravel\Facades\Image;
 
 class ClubController extends Controller
@@ -119,10 +120,10 @@ class ClubController extends Controller
     // Уменьшаем картинку (не больше 400x400) и сохраняем в storage/app/public/clubs
     private function saveImage($file): string
     {
-        $image = Image::read($file)->scaleDown(width: 400, height: 400);
+        $image = Image::decode($file)->scaleDown(width: 400, height: 400);
 
         $path = 'clubs/' . Str::uuid() . '.webp';
-        Storage::disk('public')->put($path, (string) $image->toWebp(quality: 85));
+        Storage::disk('public')->put($path, (string) $image->encodeUsingFormat(Format::WEBP, quality: 85));
 
         return $path;
     }

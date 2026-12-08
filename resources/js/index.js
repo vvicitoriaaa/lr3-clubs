@@ -6,7 +6,7 @@ $(() => {
  const toastEl = document.getElementById('liveToast');
 
 if (toastEl) {
-    const toast = bootstrap.Toast.getOrCreateInstance(toastEl);
+    const toast = bootstrap.Toast.getOrCreateInstance(toastEl, { autohide: true, delay: 2000 });
     $('.load-btn').on('click', () => toast.show());
 }
 
@@ -36,7 +36,7 @@ if (toastEl) {
 
     // открыть клуб с номером index: данные грузим с сервера (действие show)
     function openClub(index) {
-      current = (index + buttons.length) % buttons.length;
+      current = index;
       const btn = $(buttons[current]);
 
       removePopovers();
@@ -53,8 +53,8 @@ if (toastEl) {
     // стрелки ← → переключают клуб в открытом окне
     document.addEventListener('keydown', (e) => {
       if (!modalEl.classList.contains('show')) return;
-      if (e.key === 'ArrowRight') openClub(current + 1);
-      if (e.key === 'ArrowLeft') openClub(current - 1);
+      if (e.key === 'ArrowRight' && current < buttons.length - 1) openClub(current + 1);
+      if (e.key === 'ArrowLeft' && current > 0) openClub(current - 1);
     });
   }
 
